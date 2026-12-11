@@ -130,3 +130,10 @@ export function demoSparseScene(): ShowcaseScene {
     { radiusPx: 200 }
   );
 }
+
+/** True when four cards sit at 0, 90, 180, and 270 degrees with depth 260. No WebGL. */
+export function isQuarterRing(scene: ShowcaseScene = demoPixelJourneyScene()): boolean {
+  if (scene.cards.length !== 4 || scene.radiusPx !== 260) return false;
+  const degrees = scene.cards.map((c) => c.orbitDegrees);
+  return degrees[0] === 0 && degrees[1] === 90 && degrees[2] === 180 && degrees[3] === 270;
+}
